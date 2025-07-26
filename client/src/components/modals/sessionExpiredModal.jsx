@@ -1,7 +1,14 @@
 import React from 'react';
 import { Modal, Button } from 'react-bootstrap';
+import { useNavigate } from 'react-router-dom';
 
-function SessionExpiredModal({ show, onConfirm }) {
+function SessionExpiredModal({ show  }) {
+  const navigate = useNavigate()
+  const onConfirm = () =>{
+    sessionStorage.removeItem("token")
+    show = false
+    navigate("/login");
+  }
   return (
     <Modal show={show} onHide={onConfirm} backdrop="static" keyboard={false} centered>
   <Modal.Header className="border-bottom-0 pb-0">
