@@ -12,7 +12,7 @@ import NotificationsPopup from "../../notification/notification";
 
 
 const Header = () => {
-  const { logout, token } = useContext(AuthContext);
+  const { token } = useContext(AuthContext);
   const navigate = useNavigate();
   const [notifications, setNotifications] = useState([]);
   const [unreadCount, setUnreadCount] = useState(0);
@@ -46,6 +46,10 @@ const Header = () => {
       console.error("Error marking as read:", error);
     }
   };
+
+  const logout = () =>{
+    sessionStorage.removeItem("token")  
+  }
 
   const handleLogout = () => {
     logout();

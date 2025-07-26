@@ -3,7 +3,8 @@ import { createContext, useState, useMemo } from "react";
 export const AuthContext = createContext();
 
 export const AuthProvider = ({ children }) => {
-    const [token, setToken] = useState(null);
+    const [token, setToken] = useState(
+        sessionStorage.getItem("token"));
 
     const login = (newToken) => {
         setToken(newToken);
@@ -12,8 +13,7 @@ export const AuthProvider = ({ children }) => {
     const logout = () => {
         setToken(null);
     };
-
-    const getToken = () => token;
+    const getToken = () => token ? token : sessionStorage.getItem("token");
 
     // Memoize the context value to prevent unnecessary re-renders
     const contextValue = useMemo(() => ({

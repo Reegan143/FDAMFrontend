@@ -61,7 +61,7 @@ const LoginPage = () => {
         setShowModal(true)
         
         if (data.message === 'success') {
-          
+          sessionStorage.setItem("token", data.token)
           login(data.token)
           sessionStorage.removeItem('hasReloaded')
           sessionStorage.removeItem('lastPath')
