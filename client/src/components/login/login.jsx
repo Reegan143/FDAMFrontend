@@ -24,6 +24,7 @@ const LoginPage = () => {
     const currentPath = window.location.pathname
     const lastPath = sessionStorage.getItem('lastPath')
     const hasReloaded = sessionStorage.getItem('hasReloaded')
+    sessionStorage.removeItem("token")
 
     if (currentPath !== lastPath || !hasReloaded) {
       sessionStorage.setItem('lastPath', currentPath)
