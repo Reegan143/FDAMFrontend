@@ -26,7 +26,7 @@ export function useUser(token) {
         }
       } catch (error) {
         console.error("Error fetching user data:", error);
-        if (error.response?.status === 401) {
+        if (error.response?.status === 401 && error.response?.data?.message === "Token Expired") {
           setSessionExpired(true);
         }
       } finally {
