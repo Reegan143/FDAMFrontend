@@ -2,7 +2,8 @@ import axios from "axios";
 
 const createAPIInstance = (port) => {
   return axios.create({
-    baseURL: `https://${import.meta.env.VITE_HOST}:${port}/api`,
+    // baseURL: `https://${import.meta.env.VITE_HOST}:${port}/api`,
+    baseURL: `fdam-authbackend-ehfgb8ewbecsffc5.southeastasia-01.azurewebsites.net/api`,
   });
 };
 
