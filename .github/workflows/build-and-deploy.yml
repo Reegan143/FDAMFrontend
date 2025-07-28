@@ -14,7 +14,7 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Set up Node.js version
-        uses: actions/setup-node@v3
+        uses: actions/setup-node@v4
         with:
           node-version: '20'
           cache: 'npm'
@@ -23,18 +23,68 @@ jobs:
       - name: Install dependencies
         run: |
           cd client
-          npm install
+          npm ci
 
       - name: Build for production
         run: |
           cd client
           npm run build
 
+      - name: Prepare deployment package
+        run: |
+          # Create deployment directory
+          mkdir -p deploy
+          
+          # Copy build files to deployment directory
+          cp -r client/dist/* deploy/
+          
+          # Create web.config for Azure Windows App Service (handles React routing)
+          cat > deploy/web.config << 'EOF'
+          <?xml version="1.0"?>
+          <configuration>
+            <system.webServer>
+              <rewrite>
+                <rules>
+                  <rule name="React Routes" stopProcessing="true">
+                    <match url=".*" />
+                    <conditions logicalGrouping="MatchAll">
+                      <add input="{REQUEST_FILENAME}" matchType="IsFile" negate="true" />
+                      <add input="{REQUEST_FILENAME}" matchType="IsDirectory" negate="true" />
+                    </conditions>
+                    <action type="Rewrite" url="/" />
+                  </rule>
+                </rules>
+              </rewrite>
+              <staticContent>
+                <mimeMap fileExtension=".json" mimeType="application/json" />
+                <mimeMap fileExtension=".woff" mimeType="application/font-woff" />
+                <mimeMap fileExtension=".woff2" mimeType="application/font-woff2" />
+              </staticContent>
+            </system.webServer>
+          </configuration>
+          EOF
+          
+          # Create package.json for Azure deployment
+          cat > deploy/package.json << 'EOF'
+          {
+            "name": "react-app-azure",
+            "version": "1.0.0",
+            "description": "React app for Azure deployment",
+            "main": "index.js",
+            "scripts": {
+              "start": "npx serve -s . -l 8080"
+            },
+            "dependencies": {
+              "serve": "^14.2.0"
+            }
+          }
+          EOF
+
       - name: Upload artifact for deployment job
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4
         with:
           name: node-app
-          path: client/dist
+          path: deploy
 
   deploy:
     runs-on: ubuntu-latest
@@ -45,13 +95,17 @@ jobs:
 
     steps:
       - name: Download artifact from build job
-        uses: actions/download-artifact@v3
+        uses: actions/download-artifact@v4
         with:
           name: node-app
+          path: .
+
+      - name: Install serve package
+        run: npm install --production
 
       - name: 'Deploy to Azure Web App'
         id: deploy-to-webapp
-        uses: azure/webapps-deploy@v2
+        uses: azure/webapps-deploy@v3
         with:
           app-name: 'fdam'
           slot-name: 'Production'
