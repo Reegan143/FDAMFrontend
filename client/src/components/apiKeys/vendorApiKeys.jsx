@@ -35,7 +35,7 @@ const ApiKeys = () => {
       } catch (error) {
         console.log("test",error.response)
         if(error.response?.data.error !== "Access denied. No valid token provided.") 
-          addNotification(error.response?.data?.error || "Error fetching API Keys", "danger");
+          addNotification(error.response?.data?.error || "Error fetching API Keys, try again sometime", "danger");
         setApiKeyData([]);
       } finally {
         setLoading(false);
