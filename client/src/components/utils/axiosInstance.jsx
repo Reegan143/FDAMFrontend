@@ -11,7 +11,8 @@ export const userAPI = createAPIInstance(import.meta.env.VITE_PORT);
 export const adminAPI = createAPIInstance(import.meta.env.VITE_ADMINPORT);
 export const vendorAPI = createAPIInstance(import.meta.env.VITE_VENDORPORT);
 export const utilsAPI = createAPIInstance(import.meta.env.VITE_UTILSPORT);
-export const authAPI = createAPIInstance(import.meta.env.VITE_AUTHPORT);
+// export const authAPI = createAPIInstance(import.meta.env.VITE_AUTHPORT);
+export const authAPI = "fdam-authbackend-ehfgb8ewbecsffc5.southeastasia-01.azurewebsites.net/api"
 
 const instances = [userAPI, adminAPI, vendorAPI, utilsAPI];
 export const setAuthToken = (getToken) => {
