@@ -1,16 +1,42 @@
 import axios from "axios";
 
-const createAPIInstance = (port) => {
+const createAPIInstanceAuth = (port) => {
+  console.log(`Creating Auth API instance on port: ${port}`);
   return axios.create({
+    // baseURL: `http://${import.meta.env.VITE_HOST}:${port}/api`,
     baseURL: `https://fdam-authbackend-ehfgb8ewbecsffc5.southeastasia-01.azurewebsites.net/api`,
   });
 };
+const createAPIInstanceUser = (port) => {
+  return axios.create({
+    // baseURL: `http://${import.meta.env.VITE_HOST}:${port}/api`,
+    baseURL:`https://fdam-userbackend-aygranc3hwexf4cv.southeastasia-01.azurewebsites.net/api`,
+  });
+};
+const createAPIInstanceAdmin = (port) => {
+  return axios.create({
+    // baseURL: `http://${import.meta.env.VITE_HOST}:${port}/api`,
+    baseURL: `https://fdam-adminbackend-gqhuhbh0eactgpar.southeastasia-01.azurewebsites.net/api`,
+  });
+};
+const createAPIInstanceVendor = (port) => {
+  return axios.create({
+    // baseURL: `http://${import.meta.env.VITE_HOST}:${port}/api`,
+    baseURL: `https://fdam-vendorbackend-dxd6dhb6ephzb5eh.southeastasia-01.azurewebsites.net/api`,
+  });
+};
+const createAPIInstanceUtils = (port) => {
+  return axios.create({
+    // baseURL: `http://${import.meta.env.VITE_HOST}:${port}/api`,
+    baseURL: `https://fdam-utilsbackend-cwfvc2erdjggdne7.southeastasia-01.azurewebsites.net/api`,
+  });
+};
 
-export const userAPI = createAPIInstance(import.meta.env.VITE_PORT);
-export const adminAPI = createAPIInstance(import.meta.env.VITE_ADMINPORT);
-export const vendorAPI = createAPIInstance(import.meta.env.VITE_VENDORPORT);
-export const utilsAPI = createAPIInstance(import.meta.env.VITE_UTILSPORT);
-export const authAPI = createAPIInstance(import.meta.env.VITE_AUTHPORT);
+export const userAPI = createAPIInstanceUser(import.meta.env.VITE_PORT);
+export const adminAPI = createAPIInstanceAdmin(import.meta.env.VITE_ADMINPORT);
+export const vendorAPI = createAPIInstanceVendor(import.meta.env.VITE_VENDORPORT);
+export const utilsAPI = createAPIInstanceUtils(import.meta.env.VITE_UTILSPORT);
+export const authAPI = createAPIInstanceAuth(import.meta.env.VITE_AUTHPORT);
 // export const authAPI = "fdam-authbackend-ehfgb8ewbecsffc5.southeastasia-01.azurewebsites.net/api"
 
 const instances = [userAPI, adminAPI, vendorAPI, utilsAPI];
