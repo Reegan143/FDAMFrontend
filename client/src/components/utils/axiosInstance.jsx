@@ -2,7 +2,7 @@ import axios from "axios";
 
 const createAPIInstance = (port) => {
   return axios.create({
-    // baseURL: `https://fdam-authbackend-ehfgb8ewbecsffc5.southeastasia-01.azurewebsites.net/api`,
+    baseURL: `https://fdam-authbackend-ehfgb8ewbecsffc5.southeastasia-01.azurewebsites.net/api`,
   });
 };
 
