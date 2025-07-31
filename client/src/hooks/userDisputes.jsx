@@ -27,7 +27,7 @@ export function useDisputes(token) {
     fetchDisputes();
     // const interval = setInterval(fetchDisputes, 5000);
 
-    return () => clearInterval(interval);
+    // return () => clearInterval(interval);
   }, [token]);
 
   return { disputes, loading };
