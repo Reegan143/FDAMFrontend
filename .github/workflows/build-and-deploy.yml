@@ -27,7 +27,7 @@ jobs:
       - name: Install dependencies
         run: |
           cd client
-          npm ci
+          npm ci && echo "npm ci succeeded" || (echo "npm ci failed, running npm ci --legacy-peer-deps" && npm ci --legacy-peer-deps)
 
       - name: Build application
         run: |
@@ -136,7 +136,7 @@ jobs:
 
       - name: Install production dependencies
         run: |
-          npm install --production
+          npm install --production && echo "npm ci succeeded" || (echo "npm ci failed, running npm install --legacy-peer-deps" && npm install --legacy-peer-deps)
           echo "Dependencies installed:"
           ls -la node_modules/
 
