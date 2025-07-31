@@ -4,10 +4,12 @@ import 'bootstrap/dist/css/bootstrap.min.css'
 import { useNavigate, Link } from 'react-router-dom'
 import AuthContext from '../context/authContext'
 import API  from '../utils/axiosInstance'
+import { useLoader } from '../context/LoaderContext'
 
 const LoginPage = () => {
   const navigate = useNavigate()
   const { login } = useContext(AuthContext)
+  const { loadStart, loadStop } = useLoader();
 
 
   const [error, setErrorMessage] = useState('')
@@ -51,6 +53,7 @@ const LoginPage = () => {
     setErrorMessage('')
 
     try {
+      loadStart()
       const response = await API.auth.post('/auth/login', { email, password })
 
 
@@ -59,20 +62,21 @@ const LoginPage = () => {
       if (response.data.message) {
         setModalTitle('Success')
         setModalMessage('Login successful')
-        setShowModal(true)
         
         if (data.message === 'success') {
           sessionStorage.setItem("token", data.token)
           login(data.token)
           sessionStorage.removeItem('hasReloaded')
           sessionStorage.removeItem('lastPath')
+          loadStop()
+          setShowModal(true)
           setTimeout(() => {
             const redirectPath = data.user.role === 'admin' 
-          ? "/admin/dashboard" 
-          : data.user.role === 'vendor' 
+            ? "/admin/dashboard" 
+            : data.user.role === 'vendor' 
             ? "/vendor/dashboard" 
             : '/dashboard';
-            
+        
         navigate(redirectPath);
           }, 500)
         }
@@ -86,6 +90,7 @@ const LoginPage = () => {
       setModalMessage(error.response?.data?.error || 'An error occurred. Please try again later.')
       setShowModal(true)
     } finally {
+      loadStop()
       setIsLoading(false)
     }
   }

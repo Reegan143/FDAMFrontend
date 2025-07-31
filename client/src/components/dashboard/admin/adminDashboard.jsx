@@ -11,6 +11,7 @@ import { ModalAnimationStyles } from '../../utils/statusStyles';
 import TransactionView from '../../transaction/transactionView';
 import DisputeList from './disputeList';
 import SessionExpiredModal from '../../modals/sessionExpiredModal';
+import { useLoader } from '../../context/LoaderContext';
 
 function AdminDashboard() {
   const { token } = useContext(AuthContext);
@@ -27,7 +28,9 @@ function AdminDashboard() {
   const [remarks, setRemarks] = useState('');
   const [showTransactionDetails, setShowTransactionDetails] = useState(false);
   const [transactionData, setTransactionData] = useState(null);
-  const [modalAnimation, setModalAnimation] = useState('slide-up');
+  const [modalAnimation, setModalAnimation] = useState('slide-up');  
+  const { loadStart, loadStop } = useLoader();
+
 
   useEffect(() => {
     if (token) {
@@ -43,6 +46,7 @@ function AdminDashboard() {
     }
 
     const fetchAdminData = async () => {
+      loadStart()
       try {
         const res = await API.admin.get("/admin/me");
         if (res.data) {
@@ -56,30 +60,36 @@ function AdminDashboard() {
         }
         console.error("Error fetching admin data:", error);
       }
+      finally{
+        loadStop()
+      }
     };
 
     fetchAdminData();
     fetchAllDisputes();
 
-    const interval = setInterval(() => {
-      if(token) fetchAllDisputes();
-    }, 5000);
+    // const interval = setInterval(() => {
+    //   if(token) fetchAllDisputes();
+    // }, 5000);
 
-    return () => clearInterval(interval);
+    // return () => clearInterval(interval);
   }, [token, navigate]);
 
   const fetchAllDisputes = async () => {
+    loadStart()
     try {
       const res = await API.admin.get("/admin/disputes");
       setDisputes(res.data);
     } catch (error) {
       console.error("Error fetching disputes:", error);
     } finally {
+      loadStop()
       setLoading(false);
     }
   };
 
   const fetchTransactionDetails = async (transactionId) => {
+    loadStart()
     try {
       const res = await API.admin.get(`/admin/transaction/${transactionId}`);
       setTransactionData(res.data);
@@ -87,6 +97,9 @@ function AdminDashboard() {
       setShowModal(false);
     } catch (error) {
       console.error("Error fetching transaction details:", error);
+    }
+    finally{
+      loadStop()
     }
   };
 
@@ -98,6 +111,7 @@ function AdminDashboard() {
   };
 
   const handleUpdateStatus = async (newStatus) => {
+    loadStart()
     try {
       await API.admin.patch('/admin/dispute-status', {
         disputeId: selectedDispute._id,
@@ -108,6 +122,9 @@ function AdminDashboard() {
       handleCloseModal();
     } catch (error) {
       console.error("Error updating dispute status:", error);
+    }
+    finally{
+      loadStop()
     }
   };
 

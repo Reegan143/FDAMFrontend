@@ -4,6 +4,7 @@ import { Form, Button, Container, Row, Col, Alert } from 'react-bootstrap';
 import { useNavigate, useLocation } from 'react-router-dom';
 import Header from '../dashboard/header/header';
 import Sidebar from '../dashboard/sideBar/sidebar';
+import { useLoader } from '../context/LoaderContext';
 
 function DisputesForm() {
   const navigate = useNavigate();
@@ -12,6 +13,8 @@ function DisputesForm() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [vendors, setVendors] = useState([]);
   const location = useLocation();
+  const { loadStart, loadStop } = useLoader();
+
 
   const [formData, setFormData] = useState({
     complaintName: '',
@@ -32,6 +35,7 @@ function DisputesForm() {
 
   useEffect(() => {
     const fetchUserData = async () => {
+        loadStart()
         try {
             const res = await API.user.get("/user/me");
             const user = res.data;
@@ -55,6 +59,9 @@ function DisputesForm() {
             }));
         } catch (error) {
             console.error("Error fetching user data:", error.response?.data?.error);
+        }
+        finally{
+          loadStop()
         }
     };
     fetchUserData();

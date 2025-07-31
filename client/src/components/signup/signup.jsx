@@ -3,6 +3,7 @@ import { Container, Row, Col, Form, Button, Card, Alert, Navbar } from 'react-bo
 import { Link, useNavigate } from 'react-router-dom';
 import API from "../utils/axiosInstance"
 import './signup.css';
+import { useLoader } from '../context/LoaderContext';
 
 const Signup = () => {
   const navigate = useNavigate();
@@ -22,6 +23,8 @@ const Signup = () => {
   const [errors, setErrors] = useState({});
   const [isLoading, setIsLoading] = useState(false);
   const [apiError, setApiError] = useState('');
+  const { loadStart, loadStop } = useLoader();
+
 
   const validateForm = () => {
     const newErrors = {};

@@ -1,9 +1,13 @@
 import { useCallback } from 'react';
 import API from '../components/utils/axiosInstance';
 import { generateVendorPdf } from '../components/utils/vendorReport';
+import { useLoader } from '../components/context/LoaderContext';
 
 export function useVendorDispute(dispute, responseMessage, addNotification, onClose) {
+    const { loadStart, loadStop } = useLoader();
+
   const handleSubmitResponse = async () => {
+    loadStart()
     try {
       if (!responseMessage.trim()) {
         addNotification('Please enter a response before submitting', 'warning');
@@ -23,9 +27,13 @@ export function useVendorDispute(dispute, responseMessage, addNotification, onCl
         'danger'
       );
     }
+    finally{
+      loadStop()
+    }
   };
 
   const handleRequestApiKey = useCallback(async () => {
+    loadStart()
     try {
       const response = await API.vendor.post('/vendor/request-api-key', 
         { transactionId: dispute.transactionId }
@@ -33,6 +41,9 @@ export function useVendorDispute(dispute, responseMessage, addNotification, onCl
       addNotification(response.data.message || 'API Key request sent successfully!');
     } catch (error) {
       addNotification(error.response?.data?.error || 'Error requesting API Key', 'danger');
+    }
+    finally{
+      loadStop()
     }
   }, [dispute, addNotification]);
 

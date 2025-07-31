@@ -3,14 +3,17 @@ import { motion } from 'framer-motion';
 import API from '../utils/axiosInstance';
 import { Card, Container, Row, Col, Button } from 'react-bootstrap';
 import { useNavigate } from 'react-router-dom';
+import { useLoader } from '../context/LoaderContext';
 
 const UserSettings = () => {
   const [userData, setUserData] = useState(null);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(true);  
+  const { loadStart, loadStop } = useLoader();
   const navigate = useNavigate();
 
   useEffect(() => {
     const fetchUserData = async () => {
+      loadStart()
       try {
         const response = await API.utils.get('/users/profile');
         setUserData(response.data);
@@ -18,6 +21,9 @@ const UserSettings = () => {
       } catch (error) {
         console.error('Error fetching user data:', error);
         setLoading(false);
+      }
+      finally{
+        loadStop()
       }
     };
 

@@ -6,6 +6,7 @@ import API from "../utils/axiosInstance";
 import { useNavigate } from "react-router-dom";
 import { Button } from "react-bootstrap";
 import { formatCurrency } from '../utils/currencyFormatter';
+import { useLoader } from "../context/LoaderContext";
 
 
 function UserTransaction() {
@@ -13,20 +14,25 @@ function UserTransaction() {
     const [transactions, setTransactions] = useState([]);
     const navigate = useNavigate();
     const [searchQuery, setSearchQuery] = useState('');
+    const { loadStart, loadStop } = useLoader();
 
     useEffect(() => {
         const fetchTransactions = async () => {
+          loadStart()
             try {
                 const response = await API.utils.get(`/transactions`);
                 setTransactions(response.data);
             } catch (error) {
                 console.error("Error fetching transactions:", error);
             }
+            finally{
+              loadStop()
+            }
         };
 
         if (token) {
             fetchTransactions();
-            setInterval(fetchTransactions, 5000);
+            // setInterval(fetchTransactions, 5000);
         }
     }, [token]);
 
