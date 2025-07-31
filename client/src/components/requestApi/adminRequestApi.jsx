@@ -4,47 +4,62 @@ import API from '../utils/axiosInstance';
 import Header from '../dashboard/header/header';
 import AdminSidebar from '../dashboard/sideBar/adminSidebar';
 import AuthContext from '../context/authContext';
+import { useLoader } from '../context/LoaderContext';
 
 
 
 const APIKeyRequests = () => {
     const [requests, setRequests] = useState([]);
     const { token } = useContext(AuthContext); 
+    const { loadStart, loadStop } = useLoader();
+
     
 
     useEffect(() => {
         if(token){
             fetchApiKeyRequests();
-            setInterval(fetchApiKeyRequests, 5000);
+            // setInterval(fetchApiKeyRequests, 5000);
         }
         
     }, [token]);
 
     const fetchApiKeyRequests = async () => {
+        loadStart()
         try {
             const res = await API.admin.get('/admin/api-key-requests');
             setRequests(res.data);
         } catch (error) {
             console.error("Error fetching API key requests:", error);
         }
+        finally{
+            loadStop()
+        }
     };
 
     const handleApprove = async (requestId,email, transactionId) => {
+        loadStart()
         try {
             await API.admin.patch('/admin/approve-api-key', { requestId,email, transactionId });
             fetchApiKeyRequests();
         } catch (error) {
             console.error("Error approving API key request:", error);
         }
+        finally{
+            loadStop()
+        }
     };
 
     const handleReject = async (requestId,email, transactionId) => {
+        loadStart()
         try {
             console.log(email)
             await API.admin.patch('/admin/reject-api-key', { requestId,email, transactionId });
             fetchApiKeyRequests();
         } catch (error) {
             console.error("Error rejecting API key request:", error);
+        }
+        finally{
+            loadStop()
         }
     };
 

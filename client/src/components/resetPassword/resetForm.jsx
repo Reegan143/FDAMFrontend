@@ -2,6 +2,7 @@ import React, { useState,Link } from 'react';
 import { Container, Row, Col, Card, Form, Button, Alert, Navbar } from 'react-bootstrap';
 import { useNavigate } from 'react-router-dom';
 import API from "../utils/axiosInstance"
+import { useLoader } from '../context/LoaderContext';
 
 const ResetPasswordForm = () => {
   const [email, setEmail] = useState('');
@@ -11,6 +12,7 @@ const ResetPasswordForm = () => {
   const [error, setError] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const navigate = useNavigate()
+  const { loadStart, loadStop } = useLoader();
 
   const handleEmailChange = (e) => setEmail(e.target.value);
   const handleOtpChange = (e) => setOtp(e.target.value);
@@ -23,6 +25,7 @@ const ResetPasswordForm = () => {
     setMessage('');
 
     try {
+      loadStart()
       const response = await API.user.post('user/verify-otp', {
         email,
         otp,
@@ -36,7 +39,10 @@ const ResetPasswordForm = () => {
     } catch (err) {
       setError(err.response?.data?.message || 'Something went wrong. Please try again.');
     }
-    setIsLoading(false);
+    finally{
+      loadStop()
+      setIsLoading(false);
+    }
   };
 
   return (

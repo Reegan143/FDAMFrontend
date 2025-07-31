@@ -4,6 +4,7 @@ import App from './App';
 import { AuthProvider, AuthContext } from "./components/context/authContext";
 import { setAuthToken } from "./components/utils/axiosInstance";
 import React,{useContext, useEffect } from 'react';
+import { LoaderProvider } from './components/context/LoaderContext';
 
 // Create a component to set up axios with the auth token
 const AxiosSetup = ({ children }) => {
@@ -21,8 +22,10 @@ root.render(
   <React.StrictMode>
     <AuthProvider>
       <AxiosSetup>
+      <LoaderProvider>    
         <App />
+      </LoaderProvider>
       </AxiosSetup>
-    </AuthProvider>
+    </AuthProvider>  
   </React.StrictMode>
 );

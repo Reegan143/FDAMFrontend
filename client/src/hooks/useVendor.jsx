@@ -2,6 +2,7 @@ import { useState, useEffect, useContext } from 'react';
 import { useNavigate } from 'react-router-dom';
 import API, { setAuthToken } from '../components/utils/axiosInstance';
 import AuthContext from '../components/context/authContext';
+import { useLoader } from '../components/context/LoaderContext';
 
 export function useVendor() {
   const { token } = useContext(AuthContext);
@@ -11,6 +12,7 @@ export function useVendor() {
   const [isPolling, setIsPolling] = useState(false);
   const [vendorName, setVendorName] = useState('');
   const [sessionExpired, setSessionExpired] = useState(false);
+  const { loadStart, loadStop } = useLoader();
 
   useEffect(() => {
     if (token) {
@@ -27,6 +29,7 @@ export function useVendor() {
 
     const fetchVendorData = async () => {
       setIsPolling(true);
+      loadStart()
       try {
         if (!vendorName) {
           const res = await API.vendor.get("/vendor/me");
@@ -44,15 +47,16 @@ export function useVendor() {
           setSessionExpired(true);
         }
       } finally {
+        loadStop()
         setLoading(false);
         setIsPolling(false);
       }
     };
 
     fetchVendorData();
-    const pollingInterval = setInterval(fetchVendorData, 5000);
+    // const pollingInterval = setInterval(fetchVendorData, 5000);
 
-    return () => clearInterval(pollingInterval);
+    // return () => clearInterval(pollingInterval);
   }, [token, navigate, vendorName]);
 
   const handleSessionExpired = () => {

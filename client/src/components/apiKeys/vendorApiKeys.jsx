@@ -4,12 +4,15 @@ import API from "../utils/axiosInstance";
 import AuthContext from "../context/authContext";
 import Header from "../dashboard/header/header";
 import VendorSidebar from "../dashboard/sideBar/vendorSidebar";
+import { useLoader } from "../context/LoaderContext";
 
 const ApiKeys = () => {
   const [apiKeyData, setApiKeyData] = useState([]);
   const [loading, setLoading] = useState(true);
   const [notifications, setNotifications] = useState([]);
   const { token } = useContext(AuthContext);
+  const { loadStart, loadStop } = useLoader();
+
 
   // Add Notifications
   const addNotification = (message, variant = "success") => {
@@ -43,9 +46,9 @@ const ApiKeys = () => {
     };
 
     fetchApiKeys();
-    if (token) {
-      setInterval(fetchApiKeys, 5000)
-    }
+    // if (token) {
+    //   setInterval(fetchApiKeys, 5000)
+    // }
   }, [token]);
 
   // Decode Selected API Key
