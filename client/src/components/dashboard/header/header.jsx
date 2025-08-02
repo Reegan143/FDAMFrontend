@@ -59,6 +59,7 @@ const Header = () => {
 
   const handleHomeClick = () => {
     navigate("/");
+    sessionStorage.removeItem("token")
     window.location.reload();
   };
 
